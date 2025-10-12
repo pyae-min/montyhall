@@ -1,6 +1,6 @@
 # Monty Hall Problem
 
-#### Video Demo: [_Link_](https://www.youtube.com/watch?v=YOUR_VIDEO_ID)
+#### Video Demo: [_Link_](https://www.youtube.com/watch?v=ZhJd6Sl4Ego)
 
 #### Description:
 
@@ -58,7 +58,7 @@ The rest are **three classes**: `RandomIntGenerator`, `ShufflePrizes`, and `App`
 
 #### `ShufflePrizes`
 
-The **`ShufflePrizes`** class accepts an array of door numbers as an argument, and the Fisher-Yates shuffle algorithm, which is the only method in this class, will take it to pair the prizes with shuffled door numbers. Essentially, the ShufflePrizes class returns an object containing the keys, which are prizes’ names, paired with the values, which are shuffled door numbers.
+The **`ShufflePrizes`** class accepts an array of door numbers as an argument, and the Fisher-Yates shuffle algorithm, which is the only method in this class, will take it to pair the prizes with shuffled door numbers. Essentially, the **`ShufflePrizes`** class returns an object containing the keys, which are prizes’ names, paired with the values, which are shuffled door numbers.
 
 #### `App`
 
@@ -111,3 +111,4 @@ If we walk through the method section, there are two types of methods: **helper 
 - `_reset` is an event handler method that will assign all the private fields to default values, remove all the buttons, close all the doors, deactivate all the signals and indicators, and change the dialogue. But it is only meant to be used only after the end of the game since it is just to start another round rather than resetting the whole game.
 
 All the above handler methods are attached to the correspondence html elements in the constructor method of the App class.
+
