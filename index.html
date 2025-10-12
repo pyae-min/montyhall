@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monty Hall Problem</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script defer src="/script.js"></script>
+  </head>
+  <body>
+    <!-- Loading screen -->
+    <div class="loading">
+      <img
+        draggable="false"
+        src="/images/loading.png"
+        class="loading-image"
+        alt="loading..."
+      />
+    </div>
+
+    <!-- Click to start and restart full screen button -->
+    <div class="start"></div>
+    <div class="new-game remove"></div>
+
+    <!-- TV -->
+    <div class="tv-wrapper">
+      <div class="tv-viewport">
+        <img
+          draggable="false"
+          src="/images/retro-tv-viewport-screen.png"
+          class="tv-frame"
+          alt="TV frame"
+        />
+
+        <!-- Stage -->
+        <div class="stage">
+          <img
+            draggable="false"
+            src="/images/stage.png"
+            class="stage-image"
+            alt="Stage"
+          />
+
+          <!-- Dialogue throughout the game -->
+          <div class="text-container">
+            <img
+              draggable="false"
+              class="text"
+              src="/images/dialogue/welcome.png"
+              alt="Dialogue"
+            />
+          </div>
+
+          <!-- Indicator to signal if door 1 is selected -->
+          <div class="indicator" id="indicator__door1"></div>
+
+          <!-- Door1 with sliders -->
+          <div class="door" id="door1">
+            <img
+              draggable="false"
+              src="/images/door/door-left_1-No1.png"
+              class="slide left-slide left-slide__1"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-left_2.png"
+              class="slide left-slide left-slide__2"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-left_3.png"
+              class="slide left-slide left-slide__3"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-left_4.png"
+              class="slide left-slide left-slide__4"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-right_1-No1.png"
+              class="slide right-slide right-slide__1"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-right_2.png"
+              class="slide right-slide right-slide__2"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-right_3.png"
+              class="slide right-slide right-slide__3"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-right_4.png"
+              class="slide right-slide right-slide__4"
+              alt="slider"
+            />
+
+            <!-- Prize behind door 2 -->
+            <div class="prize-container">
+              <img
+                draggable="false"
+                alt="prize"
+                class="prize"
+                id="prize__door1"
+              />
+            </div>
+          </div>
+
+          <!-- Indicator to signal if door 2 is selected -->
+          <div class="indicator" id="indicator__door2"></div>
+
+          <!-- Door 2 with sliders -->
+          <div class="door" id="door2">
+            <img
+              draggable="false"
+              src="/images/door/door-left_1-No2.png"
+              class="slide left-slide left-slide__1"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-left_2.png"
+              class="slide left-slide left-slide__2"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-left_3.png"
+              class="slide left-slide left-slide__3"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-left_4.png"
+              class="slide left-slide left-slide__4"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-right_1-No2.png"
+              class="slide right-slide right-slide__1"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-right_2.png"
+              class="slide right-slide right-slide__2"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-right_3.png"
+              class="slide right-slide right-slide__3"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-right_4.png"
+              class="slide right-slide right-slide__4"
+              alt="slider"
+            />
+
+            <!-- Prize behind door 2 -->
+            <div class="prize-container">
+              <img
+                draggable="false"
+                alt="prize"
+                class="prize"
+                id="prize__door2"
+              />
+            </div>
+          </div>
+
+          <!-- Indicator to signal if door 3 is selected -->
+          <div class="indicator" id="indicator__door3"></div>
+
+          <!-- Door 3 with sliders -->
+          <div class="door" id="door3">
+            <img
+              draggable="false"
+              src="/images/door/door-left_1-No3.png"
+              class="slide left-slide left-slide__1"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-left_2.png"
+              class="slide left-slide left-slide__2"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-left_3.png"
+              class="slide left-slide left-slide__3"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-left_4.png"
+              class="slide left-slide left-slide__4"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-right_1-No3.png"
+              class="slide right-slide right-slide__1"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-right_2.png"
+              class="slide right-slide right-slide__2"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-right_3.png"
+              class="slide right-slide right-slide__3"
+              alt="slider"
+            />
+            <img
+              draggable="false"
+              src="/images/door/door-right_4.png"
+              class="slide right-slide right-slide__4"
+              alt="slider"
+            />
+
+            <!-- Prize behind door 3 -->
+            <div class="prize-container">
+              <img
+                draggable="false"
+                alt="prize"
+                class="prize"
+                id="prize__door3"
+              />
+            </div>
+          </div>
+
+          <!-- Play Again -->
+          <div class="play-again">
+            <img
+              draggable="false"
+              class="play-again-image hidden"
+              alt="Play Again"
+            />
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="buttons">
+          <!-- Buttons for selecting doors -->
+          <div class="button button__selector">
+            <div class="button--left"></div>
+            <div class="button--right"></div>
+          </div>
+
+          <img
+            draggable="false"
+            src="/images/knob.png"
+            class="knob knob__selector default"
+            alt="Knob"
+          />
+          <!-- Signal to inform the client which button__selector is an active one -->
+          <div class="signal signal__selector"></div>
+
+          <!-- Buttons for choosing stay or switch -->
+          <div class="button button__stay-switch">
+            <div class="button--left"></div>
+            <div class="button--right"></div>
+          </div>
+
+          <img
+            draggable="false"
+            src="/images/knob.png"
+            class="knob knob__stay-switch"
+            alt="Knob"
+          />
+          <!-- Signal to inform the client which button__stay-switch is an active one -->
+          <div class="signal signal__stay-switch"></div>
+
+          <div class="selectors">
+            <div class="selector" id="selector__door1"></div>
+            <div class="selector" id="selector__door2"></div>
+            <div class="selector" id="selector__door3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

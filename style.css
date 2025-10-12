@@ -1,0 +1,358 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100svh; /* full viewport height */
+  background: #111; /* just to see */
+  font-family: 'Courier New', monospace;
+  overflow: hidden;
+}
+
+/* Loading screen */
+.loading {
+  display: flex;
+  position: absolute;
+  justify-content: center;
+  align-items: center;
+  width: 100svw;
+  height: 100svh;
+  backdrop-filter: blur(70px);
+  z-index: 12;
+  transition: all 0.2s ease;
+}
+
+.loading img {
+  width: 45%;
+  height: auto;
+  max-width: calc(100svh * (580 / 181));
+  max-height: calc(100svw * (181 / 580));
+}
+
+/* Click to start or restart button */
+.start,
+.new-game {
+  display: flex;
+  position: absolute;
+  width: 100svw;
+  height: 100svh;
+  z-index: 11;
+}
+
+/* TV */
+.tv-wrapper {
+  position: relative;
+  width: 100svw;
+  height: 100svh;
+  max-width: calc(100svh * (1465 / 691)); /* lock aspect ratio by height */
+  max-height: calc(100svw * (691 / 1465)); /* lock aspect ratio by width */
+  aspect-ratio: 1465 / 691;
+  margin: auto;
+}
+
+.tv-viewport,
+.tv-frame,
+.stage,
+.stage-image,
+.buttons {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  object-fit: contain;
+}
+
+.tv-frame {
+  z-index: 8;
+}
+
+.stage-image {
+  z-index: 4;
+}
+
+.door,
+.slide,
+.indicator,
+.selectors,
+.selector,
+.button,
+.knob,
+.signal,
+.text-container,
+.prize-container,
+.play-again {
+  position: absolute;
+  display: flex;
+  flex-direction: row;
+}
+
+/* door container for each eight slides */
+.door,
+.selector {
+  width: 19.2%;
+  height: 24%;
+  top: 38%;
+  background-color: #8c798d;
+}
+
+/* select button for each door */
+.selectors {
+  width: 100%;
+  height: 100%;
+  /* background-color: #30737f; */
+  /* opacity: 0; */
+}
+
+.selector,
+.button {
+  cursor: pointer;
+  opacity: 0;
+  z-index: 10;
+}
+
+/* Adjusting horizontal position of each door */
+#selector__door1,
+#door1 {
+  left: 8%;
+}
+
+#selector__door2,
+#door2 {
+  left: 32.4%;
+}
+#selector__door3,
+#door3 {
+  left: 56.8%;
+}
+
+/* Adjusting slides */
+.slide {
+  width: 14.2%;
+  height: auto;
+  z-index: 2;
+  transition: all 3.5s ease;
+}
+
+.left-slide {
+  box-shadow: 0.3125rem 0 0.625rem rgba(0, 0, 0, 0.4);
+}
+
+.right-slide {
+  box-shadow: -0.3125rem 0 0.625rem rgba(0, 0, 0, 0.4);
+}
+.left-slide__4 {
+  left: -3.2%;
+}
+
+.left-slide__3 {
+  left: 9.8%;
+}
+
+.left-slide__2 {
+  left: 22.8%;
+}
+
+.left-slide__1 {
+  left: 35.8%;
+  box-shadow: none;
+}
+
+.right-slide__1 {
+  left: 50%;
+  box-shadow: none;
+}
+
+.right-slide__2 {
+  left: 63%;
+}
+
+.right-slide__3 {
+  left: 76%;
+}
+
+.right-slide__4 {
+  left: 89%;
+}
+
+/* Indicator for which door is selected */
+.indicator {
+  width: 1.5%;
+  height: 2.8%;
+  top: 35%;
+  background-color: #765c39;
+  z-index: 3;
+  transition: all 0.5s;
+}
+
+#indicator__door1 {
+  left: 16.9%;
+}
+
+#indicator__door2 {
+  left: 41.32%;
+}
+
+#indicator__door3 {
+  left: 65.8%;
+}
+
+/* activating indicator */
+.active.indicator {
+  background-color: #00ddff;
+}
+
+/* buttons of selecting doors and stay-switch */
+.button {
+  width: 7%;
+  height: 13%;
+  left: 87.36%;
+}
+
+.button__selector {
+  top: 11%;
+}
+
+.button__stay-switch {
+  top: 33.9%;
+}
+
+.button--left,
+.button--right {
+  width: 50%;
+  height: 100%;
+}
+
+.button--left {
+  background-color: #567780;
+}
+
+.button--right {
+  background-color: #c49c90;
+}
+
+/* konb image for the buttons (selector and stay-switch) */
+.knob {
+  width: 6.8%;
+  height: 13.6%;
+  z-index: 9;
+  transition: all 0.5s ease;
+}
+
+.knob__selector {
+  top: 11.3%;
+  left: 87.625%;
+  transform: rotate(-225deg);
+}
+
+.knob__selector.default {
+  transform: rotate(-225deg);
+}
+
+.knob__selector.selected__door1 {
+  transform: rotate(-165deg);
+}
+
+.knob__selector.selected__door2 {
+  transform: rotate(-90deg);
+}
+
+.knob__selector.selected__door3 {
+  transform: rotate(-20deg);
+}
+
+.knob__stay-switch {
+  top: 34%;
+  left: 87.55%;
+  transform: rotate(-155deg);
+}
+
+.knob__stay-switch.stay {
+  transform: rotate(-155deg);
+}
+
+.knob__stay-switch.switch {
+  transform: rotate(-30deg);
+}
+
+/* signal for which button is currently active */
+.signal {
+  width: 9%;
+  height: 18.9%;
+  left: 86.5%;
+  transition: all 800ms ease;
+  background-color: rgba(78, 78, 78, 0.571);
+  z-index: 7;
+}
+
+.signal__selector {
+  top: 8.7%;
+}
+
+.signal__stay-switch {
+  top: 31.5%;
+}
+
+/* activating signal for buttons */
+.active.signal {
+  background-color: #b22222;
+}
+
+/* positioning text-container and play-again container */
+.text-container,
+.play-again {
+  top: 0%;
+  left: 0%;
+  width: 100%;
+  height: 100%;
+}
+
+/* positioning image of text-container */
+.text {
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  transition: opacity 3s ease, transform 1.5s ease;
+}
+
+/* prize behind each door */
+.prize-container {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* positioning image for play again*/
+
+.play-again-image {
+  width: 100%;
+  height: 100%;
+  transition: all 2s ease-in-out;
+  z-index: 5;
+}
+
+/* hidden element */
+.hidden {
+  opacity: 0;
+  z-index: 0;
+}
+
+.text.hidden {
+  opacity: 0;
+  transform: translateY(1.5%);
+}
+
+/* remove element */
+.remove {
+  display: none;
+}
