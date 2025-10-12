@@ -244,7 +244,7 @@ class App extends RandomIntGenerator {
         if (totalTimeInSecond > 13 && totalTimeInSecond - elapsedTime === 6) {
           imageText.classList.add('hidden');
           setTimeout(function () {
-            imageText.setAttribute('src', '/images/dialogue/warning.png');
+            imageText.setAttribute('src', 'images/dialogue/warning.png');
           }, 1000);
         }
 
@@ -259,7 +259,7 @@ class App extends RandomIntGenerator {
   // Start selecting door phase
   _startSelectingDoorPhase(selectingDoorTimeLimit) {
     imagesPrize.forEach(function (element) {
-      element.setAttribute('src', `/images/prizes/prize.png`);
+      element.setAttribute('src', `images/prizes/prize.png`);
     });
 
     // activate door selector, but keep the stay switch buttons remove
@@ -273,7 +273,7 @@ class App extends RandomIntGenerator {
     containerButtonsOnScreenDoorSelector.classList.remove('remove');
 
     imageText.classList.add('hidden');
-    imageText.setAttribute('src', '/images/dialogue/ask_to_make_a_choice.png');
+    imageText.setAttribute('src', 'images/dialogue/ask_to_make_a_choice.png');
 
     // Start Timmer
     this._changeCountdownColor(selectingDoorTimeLimit);
@@ -299,7 +299,7 @@ class App extends RandomIntGenerator {
       function () {
         imageText.setAttribute(
           'src',
-          `/images/dialogue/selected__door-${
+          `images/dialogue/selected__door-${
             this.#initiallySelectedDoorNumber
           }.png`
         );
@@ -352,7 +352,7 @@ class App extends RandomIntGenerator {
 
     document
       .querySelector(`#prize__door${this.#revealedDoorNumber}`)
-      .setAttribute('src', `/images/prizes/prize_${goatName}.png`);
+      .setAttribute('src', `images/prizes/prize_${goatName}.png`);
   }
 
   // Start stay switch phase
@@ -362,7 +362,7 @@ class App extends RandomIntGenerator {
       function () {
         imageText.setAttribute(
           'src',
-          `/images/dialogue/switch-door__${this.#initiallySelectedDoorNumber}-${
+          `images/dialogue/switch-door__${this.#initiallySelectedDoorNumber}-${
             this.#switchableDoorNumber
           }.png`
         );
@@ -390,7 +390,7 @@ class App extends RandomIntGenerator {
       function () {
         imageText.setAttribute(
           'src',
-          `/images/dialogue/selected-final__door-${
+          `images/dialogue/selected-final__door-${
             this.#selectedDoorNumber
           }.png`
         );
@@ -403,7 +403,7 @@ class App extends RandomIntGenerator {
 
       document
         .querySelector(`#prize__door${value}`)
-        .setAttribute('src', `/images/prizes/prize_${key}.png`);
+        .setAttribute('src', `images/prizes/prize_${key}.png`);
     }
   }
 
@@ -412,22 +412,22 @@ class App extends RandomIntGenerator {
     if (this.#prizesBehindDoors.car0 === this.#selectedDoorNumber) {
       imagePlayAgain.setAttribute(
         'src',
-        '/images/play-again/play-again_car.png'
+        'images/play-again/play-again_car.png'
       );
 
       setTimeout(function () {
-        imageText.setAttribute('src', `/images/dialogue/congratulations.png`);
+        imageText.setAttribute('src', `images/dialogue/congratulations.png`);
       }, 500);
     } else {
       imagePlayAgain.setAttribute(
         'src',
-        '/images/play-again/play-again_goat.png'
+        'images/play-again/play-again_goat.png'
       );
 
       imageText.classList.add('hidden');
 
       setTimeout(function () {
-        imageText.setAttribute('src', `/images/dialogue/sorry.png`);
+        imageText.setAttribute('src', `images/dialogue/sorry.png`);
       }, 500);
     }
   }
@@ -621,7 +621,7 @@ class App extends RandomIntGenerator {
     imageText.classList.add('hidden');
 
     setTimeout(function () {
-      imageText.setAttribute('src', `/images/dialogue/welcome.png`);
+      imageText.setAttribute('src', `images/dialogue/welcome.png`);
 
       // add start button
       buttonStart.classList.remove('remove');
